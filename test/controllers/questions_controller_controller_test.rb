@@ -1,24 +1,27 @@
 require 'test_helper'
 
 class QuestionsControllerControllerTest < ActionDispatch::IntegrationTest
-  test "should get open" do
-    get questions_controller_open_url
+  test 'the answer links back to the question form' do
+    get answer_url, params: { question: 'Ready?' }
     assert_response :success
+    assert_select 'a[href=?]', ask_path
   end
 
-  test "should get answer" do
-    get questions_controller_answer_url
+  test 'the question form has a named text input' do
+    get ask_url
     assert_response :success
+    assert_select 'input[type=text][name=question]'
   end
 
-  test "should get question" do
-    get questions_controller_question_url
+  test 'the question form includes a submission control' do
+    get ask_url
     assert_response :success
+    assert_select 'input[type=submit]'
   end
 
-  test "should get close" do
-    get questions_controller_close_url
+  test 'a blank submission renders a reply' do
+    get answer_url, params: { question: '' }
     assert_response :success
+    assert_includes response.body, 'get dressed and go to work!'
   end
-
 end
